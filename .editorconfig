@@ -1,0 +1,98 @@
+root = true
+
+[*.cs]
+
+##########################
+# Naming Styles
+##########################
+
+# camelCase
+dotnet_naming_style.camel_case_style.capitalization = camel_case
+
+# PascalCase
+dotnet_naming_style.pascal_case_style.capitalization = pascal_case
+
+##########################
+# Symbol Groups
+##########################
+
+# Private fields
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private
+
+# Parameters
+dotnet_naming_symbols.parameters.applicable_kinds = parameter
+
+# Public members (properties, methods, classes)
+dotnet_naming_symbols.public_members.applicable_accessibilities = public, protected, internal, protected_internal
+dotnet_naming_symbols.public_members.applicable_kinds = property, method, class, 
+
+##########################
+# Naming Rules
+##########################
+
+# Private fields → camelCase
+dotnet_naming_rule.private_fields_should_be_camel_case.symbols = private_fields
+dotnet_naming_rule.private_fields_should_be_camel_case.style = camel_case_style
+dotnet_naming_rule.private_fields_should_be_camel_case.severity = warning
+
+# Parameters → camelCase
+dotnet_naming_rule.parameters_should_be_camel_case.symbols = parameters
+dotnet_naming_rule.parameters_should_be_camel_case.style = camel_case_style
+dotnet_naming_rule.parameters_should_be_camel_case.severity = warning
+
+# Public members → PascalCase
+dotnet_naming_rule.public_members_should_be_pascal_case.symbols = public_members
+dotnet_naming_rule.public_members_should_be_pascal_case.style = pascal_case_style
+dotnet_naming_rule.public_members_should_be_pascal_case.severity = warning
+
+# Public methods → PascalCase
+dotnet_naming_symbols.public_methods.applicable_accessibilities = public, protected, internal, protected_internal
+dotnet_naming_symbols.public_methods.applicable_kinds = method
+dotnet_naming_rule.public_methods_should_be_pascal_case.symbols = public_methods
+dotnet_naming_rule.public_methods_should_be_pascal_case.style = pascal_case_style
+dotnet_naming_rule.public_methods_should_be_pascal_case.severity = warning
+
+# Private methods → PascalCase
+dotnet_naming_symbols.private_methods.applicable_accessibilities = private
+dotnet_naming_symbols.private_methods.applicable_kinds = method
+dotnet_naming_rule.private_methods_should_be_pascal_case.symbols = private_methods
+dotnet_naming_rule.private_methods_should_be_pascal_case.style = pascal_case_style
+dotnet_naming_rule.private_methods_should_be_pascal_case.severity = warning
+
+# Constants → PascalCase
+dotnet_naming_symbols.constants.applicable_kinds = field
+dotnet_naming_symbols.constants.required_modifiers = const
+dotnet_naming_rule.constants_should_be_pascal_case.symbols = constants
+dotnet_naming_rule.constants_should_be_pascal_case.style = pascal_case_style
+dotnet_naming_rule.constants_should_be_pascal_case.severity = warning
+
+##########################
+# Async Method Naming (Optional)
+##########################
+
+# Async method naming style
+dotnet_naming_style.async_method_suffix_style.required_suffix = Async
+dotnet_naming_style.async_method_suffix_style.capitalization = pascal_case
+
+# Async methods symbol group
+dotnet_naming_symbols.async_methods.applicable_kinds = method
+dotnet_naming_symbols.async_methods.applicable_accessibilities = public, protected, internal, protected_internal
+dotnet_naming_symbols.async_methods.required_modifiers = async
+
+# Async methods should have Async suffix
+dotnet_naming_rule.async_methods_should_have_async_suffix.symbols = async_methods
+dotnet_naming_rule.async_methods_should_have_async_suffix.style = async_method_suffix_style
+dotnet_naming_rule.async_methods_should_have_async_suffix.severity = warning
+
+##########################
+# Collection Safety (Future Code)
+##########################
+
+dotnet_diagnostic.CA1002.severity = warning
+dotnet_diagnostic.CA2227.severity = warning
+
+dotnet_diagnostic.CA5395.severity = warning
+# Disable CA5395 entirely
+dotnet_diagnostic.CA5395.severity = none
+
